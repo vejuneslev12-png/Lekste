@@ -15,9 +15,6 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     timeout-minutes: 22
     env:
       LEKSTE_BROWSER_SCAN: '1'
@@ -32,10 +29,13 @@ jobs:
       - name: Verify the parsers
         run: python -m pytest -q tests
       - name: Browser for the digital Lidl leaflet
+        continue-on-error: true
         run: python -m playwright install --with-deps chromium
       - name: Get this week's real store offers
+        continue-on-error: true
         run: python sync_once.py
       - name: Prepare real recipe catalogue
+        continue-on-error: true
         run: python catalog_sync.py
       - name: Assemble website
         run: |
@@ -46,6 +46,13 @@ jobs:
       - uses: actions/upload-pages-artifact@v4
         with:
           path: ./public
-      - name: Deploy updated site (including newest offers)
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy website
         id: deployment
         uses: actions/deploy-pages@v4
