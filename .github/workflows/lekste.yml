@@ -1,0 +1,51 @@
+name: Lėkštė · paskelbti ir atnaujinti
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '30 6 * * 1'   # Monday, around 08:30 winter LT
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: lekste-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    timeout-minutes: 22
+    env:
+      LEKSTE_BROWSER_SCAN: '1'
+      MEALDB_API_KEY: ${{ secrets.MEALDB_API_KEY || '1' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Dependencies
+        run: pip install -r requirements.txt pytest
+      - name: Verify the parsers
+        run: python -m pytest -q tests
+      - name: Browser for the digital Lidl leaflet
+        run: python -m playwright install --with-deps chromium
+      - name: Get this week's real store offers
+        run: python sync_once.py
+      - name: Prepare real recipe catalogue
+        run: python catalog_sync.py
+      - name: Assemble website
+        run: |
+          mkdir -p public
+          cp index.html app.js style.css manifest.webmanifest service-worker.js icon-192.png icon-512.png offers.json catalog.json public/
+          touch public/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: ./public
+      - name: Deploy updated site (including newest offers)
+        id: deployment
+        uses: actions/deploy-pages@v4

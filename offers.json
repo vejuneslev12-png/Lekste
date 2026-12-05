@@ -1,0 +1,13 @@
+{
+  "version": 4,
+  "checked": "2026-12-05T19:00:00+02:00",
+  "attempted": "2026-12-05T19:00:00+02:00",
+  "method": "Pradinis patikrintų IKI svetainės akcijų rinkinys; po paskelbimo naujina GitHub Actions",
+  "status": "2026-12-05 patikrinti 3 IKI pasiūlymai. Lidl dar nepatikrinta; šios akcijos baigia galioti 2026-12-06.",
+  "offers": [
+    {"store":"iki","product":"potato","name":"Sveriamos bulvės CLEVER, 1 kg","price":0.23,"unitQty":1000,"validFrom":"2026-11-30","validTo":"2026-12-06","source":"https://iki.lt/akcijos/savaites-akcijos/","conditions":"Žr. parduotuvės akcijos sąlygas","verified":true},
+    {"store":"iki","product":"pork","name":"Atšaldyta kiaulienos mentė be kaulų, be odos, 1 kg","price":2.49,"unitQty":1000,"validFrom":"2026-11-30","validTo":"2026-12-06","source":"https://iki.lt/akcijos/savaites-akcijos/","conditions":"Žr. parduotuvės akcijos sąlygas","verified":true},
+    {"store":"iki","product":"apples","name":"Obuoliai JONAGOLD / JONAGORED, 1 kg","price":0.99,"unitQty":1000,"validFrom":"2026-11-30","validTo":"2026-12-06","source":"https://iki.lt/akcijos/vaisiai-ir-darzoves/","conditions":"Tik su IKI kortele arba programėle pagal puslapio sąlygas","verified":true}
+  ],
+  "stores": {"iki":{"state":"gerai","pagesFetched":2,"offersFound":3,"pdfRead":0,"catalogsRead":0,"errors":[]},"lidl":{"state":"netikrinta","pagesFetched":0,"offersFound":0,"pdfRead":0,"catalogsRead":0,"errors":[]}}
+}
